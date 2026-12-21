@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASDLC-584 — All Day Event Time Row Fix</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="prototype-wrapper">
+
+  <!-- iPhone 15 Pro Frame -->
+  <div class="iphone-frame">
+    <div class="dynamic-island"></div>
+    <div class="screen-area">
+
+      <!-- Screen: Event Detail Page -->
+      <div id="screen-event-detail" class="screen active">
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span class="status-time">9:41</span>
+          <div class="status-icons">
+            <!-- Signal bars -->
+            <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor">
+              <rect x="0" y="8" width="3" height="4" rx="0.5"/>
+              <rect x="4.5" y="5.5" width="3" height="6.5" rx="0.5"/>
+              <rect x="9" y="3" width="3" height="9" rx="0.5"/>
+              <rect x="13.5" y="0" width="3" height="12" rx="0.5" opacity="0.3"/>
+            </svg>
+            <!-- WiFi -->
+            <svg width="16" height="12" viewBox="0 0 16 12">
+              <circle cx="8" cy="10.5" r="1.5" fill="currentColor"/>
+              <path d="M4.8 7.5C5.8 6.4 6.8 5.8 8 5.8s2.2.6 3.2 1.7" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <path d="M1.8 4.5C3.4 2.8 5.6 1.8 8 1.8s4.6 1 6.2 2.7" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round" opacity="0.6"/>
+            </svg>
+            <!-- Battery -->
+            <svg width="25" height="12" viewBox="0 0 25 12">
+              <rect x="0.6" y="0.6" width="21.3" height="10.8" rx="2.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+              <rect x="2" y="2" width="16.5" height="8" rx="1" fill="currentColor"/>
+              <path d="M22.5 4.5v3c.9-.3 1.5-.9 1.5-1.5s-.6-1.2-1.5-1.5z" fill="currentColor"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <div class="nav-bar">
+          <button class="nav-back">
+            <svg width="10" height="17" viewBox="0 0 10 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8.5 1.5L1.5 8.5L8.5 15.5"/>
+            </svg>
+            <span>Events</span>
+          </button>
+          <div class="nav-spacer"></div>
+          <button class="nav-action" title="Add to Calendar">
+            <!-- calendar.badge.plus -->
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.5" y="3.5" width="19" height="17" rx="2.5"/>
+              <line x1="1.5" y1="7.5" x2="20.5" y2="7.5"/>
+              <line x1="6" y1="1" x2="6" y2="5"/>
+              <line x1="16" y1="1" x2="16" y2="5"/>
+              <line x1="14.5" y1="14.5" x2="18.5" y2="14.5"/>
+              <line x1="16.5" y1="12.5" x2="16.5" y2="16.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Content -->
+        <div class="scroll-view">
+
+          <!-- ── Event Header Card (ZStack: gradient bg + glass card) ── -->
+          <div class="event-header-stack">
+            <!-- Background gradient — simulates the event image (Berkeley blue + gold) -->
+            <div class="event-bg-gradient" aria-hidden="true"></div>
+
+            <!-- Glass overlay card (.regularMaterial equivalent) -->
+            <div class="event-header-card">
+
+              <!-- Thumbnail (centered, shadowfy) -->
+              <div class="thumb-row">
+                <div class="event-thumb">
+                  <span class="event-thumb-label">Cal</span>
+                </div>
+              </div>
+
+              <!-- Event Name (BMFont.bold 20) -->
+              <div class="event-name">Cal Day Open House</div>
+
+              <!-- Detail Rows (spacing: 4) -->
+              <div class="event-detail-rows">
+
+                <!-- Date row (calendar icon) -->
+                <div class="detail-row">
+                  <svg class="row-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                    <rect x="1" y="2" width="14" height="13" rx="2"/>
+                    <line x1="1" y1="6" x2="15" y2="6"/>
+                    <line x1="4.5" y1="0.5" x2="4.5" y2="3.5"/>
+                    <line x1="11.5" y1="0.5" x2="11.5" y2="3.5"/>
+                    <rect x="3.5" y="8" width="2" height="1.8" rx="0.3" fill="currentColor" stroke="none"/>
+                    <rect x="7" y="8" width="2" height="1.8" rx="0.3" fill="currentColor" stroke="none"/>
+                    <rect x="10.5" y="8" width="2" height="1.8" rx="0.3" fill="currentColor" stroke="none"/>
+                    <rect x="3.5" y="11.2" width="2" height="1.8" rx="0.3" fill="currentColor" stroke="none"/>
+                    <rect x="7" y="11.2" width="2" height="1.8" rx="0.3" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span class="row-text">Saturday, April 19, 2025</span>
+                </div>
+
+                <!-- ── Time Row ── The core of this fix -->
+                <!-- Fixed: All Day pill replaces misleading "12:00 AM" -->
+                <div class="detail-row" id="time-row">
+                  <svg class="row-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="8" r="6.5"/>
+                    <polyline points="8,4.5 8,8 10.5,10"/>
+                  </svg>
+                  <!-- FIXED STATE: "All Day" capsule/pill badge -->
+                  <span class="all-day-pill" id="all-day-pill">All Day</span>
+                  <!-- BUG STATE: misleading time for all-day event -->
+                  <span class="row-text row-bug-time" id="bug-time" style="display:none;">12:00 AM</span>
+                </div>
+
+                <!-- Location row (mappin.and.ellipse) -->
+                <div class="detail-row">
+                  <svg class="row-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+                    <path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6c0 3.75 4.5 8.5 4.5 8.5S12.5 9.75 12.5 6c0-2.5-2-4.5-4.5-4.5z"/>
+                    <circle cx="8" cy="6" r="1.5" fill="currentColor" stroke="none"/>
+                  </svg>
+                  <span class="row-text">Sproul Plaza, UC Berkeley</span>
+                </div>
+
+              </div><!-- .event-detail-rows -->
+            </div><!-- .event-header-card -->
+          </div><!-- .event-header-stack -->
+
+          <!-- Description Card (BMDetailDescriptionView) -->
+          <div class="detail-card">
+            <div class="card-section-title">Description</div>
+            <p class="card-body-text">
+              Join thousands of visitors for Cal Day, UC Berkeley's annual open house. All academic departments, museums, and student organizations open their doors to prospective students, families, and the broader Bay Area community. Enjoy campus tours, research demos, performances, and activities throughout the day.
+            </p>
+          </div>
+
+          <!-- Action Buttons (BMActionButton) -->
+          <button class="action-btn" onclick="void(0)">Learn More</button>
+          <button class="action-btn" onclick="void(0)">Register</button>
+
+          <div class="scroll-bottom-spacer"></div>
+        </div><!-- .scroll-view -->
+
+        <!-- Home Indicator -->
+        <div class="home-bar">
+          <div class="home-pill"></div>
+        </div>
+
+      </div><!-- #screen-event-detail -->
+
+    </div><!-- .screen-area -->
+  </div><!-- .iphone-frame -->
+
+  <!-- ── Comparison Toggle (outside iPhone frame) ── -->
+  <div class="comparison-panel">
+    <p class="comparison-label">ASDLC-584 &mdash; Time Row Display</p>
+    <div class="comparison-toggle">
+      <button class="toggle-btn active" id="btn-fix" onclick="showMode('fix')">
+        <span class="toggle-check">&#10003;</span> Fixed &mdash; All Day Pill
+      </button>
+      <button class="toggle-btn" id="btn-bug" onclick="showMode('bug')">
+        Bug &mdash; 12:00 AM
+      </button>
+    </div>
+    <p class="comparison-hint">Tap to compare before &amp; after</p>
+  </div>
+
+</div><!-- .prototype-wrapper -->
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,507 @@
+/* ============================================================
+   DESIGN TOKENS — Extracted from codebase via CodeGraph
+   Source: BMColor (Colors.swift, Colors+Event.swift), BMFont (Fonts.swift)
+   ============================================================ */
+
+:root {
+  /* ── Extracted from BMColor ── */
+  --app-accent:        #7297E6;    /* eventAcademic = rgb(114,151,230) */
+  --color-modal-bg:    #FAFAFA;    /* modalBackground light = rgb(250,250,250) */
+  --color-card-bg:     #FFFFFF;    /* cardBackground light = rgb(255,255,255) */
+  --color-muted:       #8C8C8C;    /* eventDefault = rgb(140,140,140) */
+  --color-label:       #000000;
+  --color-secondary:   rgba(60,60,67,0.6);
+  --color-border:      rgba(60,60,67,0.18);
+  --ios-blue:          #007AFF;
+
+  /* All Day pill — mirrors AllDayEventBannerView: Capsule().fill(.gray.opacity(0.5)) */
+  --all-day-bg:        rgba(120,120,128,0.5);
+  --all-day-color:     #000000;
+
+  /* ── Extracted from BMFont ── */
+  /* App uses Apercu; falls back to system-ui when not embedded */
+  --font-family:       'Apercu', -apple-system, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+
+  /* ── Layout ── */
+  --radius-card:       12px;    /* card cornerRadius: 12 (BMDetailHeaderView) */
+  --radius-image:      10px;    /* image cornerRadius: 10 */
+  --spacing:           16px;    /* .padding() */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-modal-bg:  #414141;    /* modalBackground dark = rgb(65,65,65) */
+    --color-card-bg:   #484747;    /* cardBackground dark = rgb(72,71,71) */
+    --color-label:     #FFFFFF;
+    --color-secondary: rgba(235,235,245,0.6);
+    --color-border:    rgba(84,84,88,0.65);
+    --all-day-color:   #FFFFFF;
+  }
+}
+
+/* ============================================================
+   RESET & BODY
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d1a 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+.prototype-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+}
+
+/* ============================================================
+   IPHONE 15 PRO FRAME  (393 × 852)
+   ============================================================ */
+
+.iphone-frame {
+  width: 393px;
+  height: 852px;
+  background: #000;
+  border-radius: 55px;
+  box-shadow:
+    0 0 0 2px #3a3a3c,
+    0 0 0 6px #1c1c1e,
+    0 40px 80px rgba(0,0,0,0.6);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.dynamic-island {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 34px;
+  background: #000;
+  border-radius: 20px;
+  z-index: 100;
+}
+
+.screen-area {
+  position: absolute;
+  inset: 0;
+  border-radius: 55px;
+  overflow: hidden;
+  background: var(--color-modal-bg);
+}
+
+/* ============================================================
+   SCREEN PANEL
+   ============================================================ */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 300ms ease, opacity 300ms ease;
+}
+
+.screen.active {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ============================================================
+   STATUS BAR
+   ============================================================ */
+
+.status-bar {
+  height: 54px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 24px 8px;
+  flex-shrink: 0;
+  color: var(--color-label);
+  position: relative;
+  z-index: 10;
+}
+
+.status-time {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ============================================================
+   NAVIGATION BAR
+   ============================================================ */
+
+.nav-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--spacing);
+  flex-shrink: 0;
+  border-bottom: 0.5px solid var(--color-border);
+  background: var(--color-modal-bg);
+  position: relative;
+  z-index: 10;
+}
+
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--ios-blue);
+  font-size: 17px;
+  font-family: var(--font-family);
+  cursor: pointer;
+  padding: 0;
+  letter-spacing: -0.3px;
+}
+
+.nav-spacer { flex: 1; }
+
+.nav-action {
+  background: none;
+  border: none;
+  color: var(--ios-blue);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+
+/* ============================================================
+   SCROLL VIEW
+   ============================================================ */
+
+.scroll-view {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 20px var(--spacing) 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing);
+  scrollbar-width: none;
+}
+
+.scroll-view::-webkit-scrollbar { display: none; }
+
+.scroll-bottom-spacer { height: 24px; }
+
+/* ============================================================
+   EVENT HEADER STACK
+   ZStack equivalent: gradient image bg + glass card overlay
+   Source: BMDetailHeaderView body
+   ============================================================ */
+
+.event-header-stack {
+  position: relative;
+  border-radius: var(--radius-image);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+/* Simulates BMCachedAsyncImageView — Berkeley blue + gold gradient */
+.event-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, #003262 0%, #3B7EA1 55%, #FDB515 100%);
+  z-index: 0;
+}
+
+/* Glass overlay — .background(.regularMaterial) + .clipShape(RoundedRectangle(cornerRadius:12)) */
+.event-header-card {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: var(--spacing);
+  background: rgba(255, 255, 255, 0.84);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .event-header-card {
+    background: rgba(20, 20, 22, 0.86);
+  }
+}
+
+/* Thumbnail — centered, 100×100, cornerRadius:10, shadow */
+.thumb-row {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.event-thumb {
+  width: 100px;
+  height: 100px;
+  border-radius: var(--radius-image);
+  background: linear-gradient(145deg, #003262 0%, #3B7EA1 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35), 0 0 0 0.5px rgba(255,255,255,0.1);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.event-thumb-label {
+  font-size: 26px;
+  font-weight: 700;
+  color: #FDB515;
+  letter-spacing: 1px;
+}
+
+/* Event Name — BMFont.bold(20) */
+.event-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-label);
+  line-height: 1.2;
+  width: 100%;
+  letter-spacing: -0.3px;
+}
+
+/* Detail rows — VStack(spacing: 4) in SwiftUI */
+.event-detail-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.detail-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 22px;
+}
+
+.row-icon {
+  flex-shrink: 0;
+  color: var(--color-secondary);
+}
+
+/* Row text — BMFont.regular(12) */
+.row-text {
+  font-size: 12px;
+  color: var(--color-label);
+  opacity: 0.82;
+  letter-spacing: -0.1px;
+}
+
+/* ============================================================
+   ALL DAY PILL — The core fix for ASDLC-584
+
+   Before (bug):  clock icon + "12:00 AM" text  → misleading for all-day events
+   After  (fix):  clock icon + "All Day" pill   → clear, accurate indicator
+
+   Design source: AllDayEventBannerView uses Capsule().fill(.gray.opacity(0.5))
+   This inline badge mirrors that capsule shape at a compact size for the detail row.
+   ============================================================ */
+
+.all-day-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--all-day-bg);
+  color: var(--all-day-color);
+  padding: 2px 10px;
+  border-radius: 50px;      /* full capsule */
+  font-size: 12px;
+  font-weight: 700;
+  font-family: var(--font-family);
+  letter-spacing: 0.1px;
+  line-height: 18px;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+              opacity 180ms ease;
+}
+
+.all-day-pill.entering {
+  transform: scale(1.12);
+  opacity: 0.6;
+}
+
+/* Bug state text — shown when comparison is set to "bug" mode */
+.row-bug-time {
+  font-size: 12px;
+  color: var(--color-label);
+  opacity: 0.82;
+}
+
+/* ============================================================
+   DESCRIPTION CARD — BMDetailDescriptionView
+   ============================================================ */
+
+.detail-card {
+  background: var(--color-card-bg);
+  border-radius: var(--radius-card);
+  padding: var(--spacing);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+
+/* BMFont.bold(16) */
+.card-section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-label);
+  padding-bottom: 4px;
+  letter-spacing: -0.2px;
+}
+
+/* BMFont.light(12) */
+.card-body-text {
+  font-size: 12px;
+  font-weight: 300;
+  color: var(--color-label);
+  opacity: 0.75;
+  line-height: 1.65;
+  letter-spacing: -0.1px;
+}
+
+/* ============================================================
+   ACTION BUTTON — BMActionButton
+   ============================================================ */
+
+.action-btn {
+  width: 100%;
+  height: 50px;
+  background: var(--app-accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-card);
+  font-size: 17px;
+  font-weight: 600;
+  font-family: var(--font-family);
+  cursor: pointer;
+  letter-spacing: -0.2px;
+  transition: opacity 0.14s ease, transform 0.1s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-btn:active {
+  opacity: 0.75;
+  transform: scale(0.98);
+}
+
+/* ============================================================
+   HOME INDICATOR
+   ============================================================ */
+
+.home-bar {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding-bottom: 6px;
+}
+
+.home-pill {
+  width: 134px;
+  height: 5px;
+  background: var(--color-label);
+  border-radius: 3px;
+  opacity: 0.2;
+}
+
+/* ============================================================
+   COMPARISON PANEL (outside iPhone frame)
+   ============================================================ */
+
+.comparison-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.comparison-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.comparison-toggle {
+  display: flex;
+  gap: 6px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 4px;
+  border-radius: 22px;
+}
+
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 18px;
+  border-radius: 18px;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-family);
+  cursor: pointer;
+  color: rgba(255,255,255,0.5);
+  background: transparent;
+  transition: all 220ms ease;
+  letter-spacing: -0.1px;
+}
+
+.toggle-btn.active {
+  background: var(--app-accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(114,151,230,0.45);
+}
+
+.toggle-check {
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.comparison-hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.22);
+  letter-spacing: 0.2px;
+}
